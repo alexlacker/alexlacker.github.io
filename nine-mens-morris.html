@@ -21,7 +21,7 @@ function targets(p){let a=s.board.map((v,i)=>v===p&&!inMill(i,p)?i:-1).filter(i=
 function moves(p){let out=[];s.board.forEach((v,i)=>{if(v!==p)return;if(count(p)===3){s.board.forEach((x,j)=>{if(!x)out.push([i,j])})}else for(const j of adj[i])if(!s.board[j])out.push([i,j])});return out}
 function endCheck(){let e=s.turn==='W'?'B':'W';if(s.placed.W===9&&s.placed.B===9&&(count(e)<3||moves(e).length===0)){s.over=true;msg.textContent=label(s.turn)+' WINS!'}}
 function next(){s.turn=s.turn==='W'?'B':'W';selected=null;capture=false;endCheck();render()}
-function click(i){if(s.over)return;let p=s.turn;if(capture){if(!targets(p==='W'?'B':'W').includes(i)){msg.textContent='Choose an enemy piece not in a mill, if possible.';return}save();s.board[i]=null;msg.textContent=label(p)+' captured a piece.';next();return}
+function click(i){if(s.over)return;let p=s.turn;if(capture){if(!targets(p==='W'?'B':'W').includes(i)){msg.textContent='Choose an enemy piece not in a mill, if possible.';return}s.board[i]=null;msg.textContent=label(p)+' captured a piece.';next();return}
 if(s.placed[p]<9){if(s.board[i])return;save();s.board[i]=p;s.placed[p]++;if(inMill(i,p)){capture=true;msg.textContent='MILL! Choose an opposing piece.';render()}else next();return}
 if(selected===null){if(s.board[i]===p){selected=i;msg.textContent=count(p)===3?'Choose any empty point to fly.':'Choose an adjacent empty point.';render()}return}
 if(i===selected){selected=null;render();return}if(s.board[i]===p){selected=i;render();return}
